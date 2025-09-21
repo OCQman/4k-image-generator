@@ -1,0 +1,5 @@
+{
+  "name": "4K AI Image Generator",
+  "description": "A web application that generates stunning 4K images from a single keyword using the Gemini API. Features a sleek, modern interface for a seamless creative experience.",
+  "requestFramePermissions": []
+}
