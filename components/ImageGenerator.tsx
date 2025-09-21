@@ -1,4 +1,3 @@
-
 import React, { useState, useCallback } from 'react';
 import { generate4KImage } from '../services/geminiService';
 import Spinner from './Spinner';
@@ -19,11 +18,11 @@ const ImageGenerator: React.FC = () => {
         setIsLoading(true);
         setError(null);
         setGeneratedImage(null);
+        setLastGeneratedKeyword(keyword);
 
         try {
             const imageUrl = await generate4KImage(keyword);
             setGeneratedImage(imageUrl);
-            setLastGeneratedKeyword(keyword);
         } catch (err) {
             if (err instanceof Error) {
                 setError(err.message);
@@ -38,13 +37,18 @@ const ImageGenerator: React.FC = () => {
     return (
         <div className="w-full max-w-4xl p-6 md:p-8 bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl shadow-2xl shadow-indigo-900/50">
             <form onSubmit={handleGenerate} className="flex flex-col sm:flex-row gap-4 mb-6">
+                <label htmlFor="keyword-input" className="sr-only">
+                    Enter a keyword to generate a 4K image
+                </label>
                 <input
+                    id="keyword-input"
                     type="text"
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                     placeholder="Enter one keyword (e.g., galaxy, castle, forest)"
                     className="flex-grow w-full px-4 py-3 bg-gray-900/70 border-2 border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-300"
                     disabled={isLoading}
+                    aria-label="Image keyword"
                 />
                 <button
                     type="submit"
@@ -55,7 +59,7 @@ const ImageGenerator: React.FC = () => {
                 </button>
             </form>
 
-            <div className="w-full aspect-video bg-gray-900/70 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center overflow-hidden">
+            <div role="status" className="w-full aspect-video bg-gray-900/70 border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center overflow-hidden">
                 {isLoading && (
                     <div className="text-center">
                         <Spinner />
@@ -69,7 +73,7 @@ const ImageGenerator: React.FC = () => {
                     </div>
                 )}
                 {!isLoading && !error && generatedImage && (
-                    <img src={generatedImage} alt={`AI generated image for: ${keyword}`} className="w-full h-full object-contain" />
+                    <img src={generatedImage} alt={`AI generated image for: ${lastGeneratedKeyword}`} className="w-full h-full object-contain" />
                 )}
                 {!isLoading && !error && !generatedImage && (
                     <div className="text-center text-gray-500">
